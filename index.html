@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário</title>
+    <link rel ="stylesheet" href="style.css">
+    <title>Document</title>
 </head>
 <body>
     <main>
         <section>
-            <h2></h2>
-            <label for="nome-completo">Nome completo:</label>
-            <input type="text" id="input-nome" placeholder="Digite seu nome completo">
+            <h2> Abertura de Chamado</h2>
+            <label>Nome Completo:</label>
+            <input type="text" id="input-nome" placeholder="Digite seu nome">
 
-            <button onclick="gerarTicket()">Gerar ticket</button>
-        </section>
-
-        <section>  
-            <select name="urgencia" id="urgenciaDias">
-                <option value="" disabled selected>Escolha a urgência</option>
-                <option value="prazo2">Prazo de 2 dias</option>
-                <option value="prazo7">Prazo de 7 dias</option>
-                <option value="prazo10">Prazo de 10 dias</option>
+            <label>Nível de Urgência:</label>
+            <select id="urgencia">
+                <option value="" disabled selected >Escolha a urgência</option>
+                <option value="alta">Alta (2 dias)</option>
+                <option value="media">Média (7 dias)</option>
+                <option value="baixa">Baixa (10 dias)</option>
             </select>
+
+            <button onclick="gerarTicket()">Gerar Ticket</button>
         </section>
 
-        <section id="ticket-resultado" style="display: none;">
+        <section id="ticket-resultado" style="display:none;">
             <h3>Ticket Gerado!</h3>
             <p>Cliente: <strong id="out-nome"></strong></p>
             <p>Data de Abertura: <time id="out-data"></time></p>

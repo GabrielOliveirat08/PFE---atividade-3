@@ -1,23 +1,46 @@
-function gerarTicket(){
+function gerarTicket() {
+
     const nomeRaw = document.getElementById("input-nome").value;
-    const nomeLimpo = nomeRaw.toUpperCase().trim();
+    let nomeLimpo = document.getElementById("input-nome").value.trim();
 
-    const dataAtual = new Date ();
-    const dataPrazo = new Date ();
-
-    if (nomeLimpo >= 3 ){
+    if (nomeLimpo.length <= 3) {
+        alert("O nome deve ter pelo menos 3 caracteres.");
+        return;
     }
 
-    dataPrazo.setDate(dataAtual.getDate() + 7);
+    nomeLimpo = nomeLimpo.toUpperCase();
 
-    document.getElementById("out-nome").innerText = nomeLimpo;
-    document.getElementById("out-data").innerText = dataAtual.toLocaleDateString('pt-br');
+    const partesNome = nomeLimpo.split(" "); // corta o nome em varias partes a cada espaço //
+
+    const primeiroNome = partesNome[0]; // priemiro nome 0 //
+    const ultimoNome = partesNome[partesNome.length - 1]; // o resultado do lenght -1 para ir pro ultimo //
+
+    const nomeFormatado = primeiroNome + " " + ultimoNome;
+
+    const urgencia = document.getElementById("urgencia").value;
+
+    let diasPrazo;
+
+    if (urgencia === "alta") {
+    diasPrazo = 2;
+    } 
     
-    document.getElementById("out-prazo").innerText = dataAtual.toLocaleDateString('pt-br');
+    else if (urgencia === "media") {
+    diasPrazo = 7;
+    } 
+    
+    else {
+    diasPrazo = 10;
+    }
+
+    const dataAtual = new Date();
+    const dataPrazo = new Date();
+
+    dataPrazo.setDate(dataAtual.getDate() + diasPrazo);
+
+    document.getElementById("out-nome").innerText = nomeFormatado;
+    document.getElementById("out-data").innerText = dataAtual.toLocaleDateString('pt-BR');
+    document.getElementById("out-prazo").innerText = dataPrazo.toLocaleDateString('pt-BR');
 
     document.getElementById("ticket-resultado").style.display = "block";
-
-    // select urgencia //
-
-
 }
