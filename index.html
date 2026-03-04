@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h2></h2>
+            <label for="nome-completo">Nome completo:</label>
+            <input type="text" id="input-nome" placeholder="Digite seu nome completo">
+
+            <button onclick="gerarTicket()">Gerar ticket</button>
+        </section>
+
+        <section>  
+            <select name="urgencia" id="urgenciaDias">
+                <option value="" disabled selected>Escolha a urgência</option>
+                <option value="prazo2">Prazo de 2 dias</option>
+                <option value="prazo7">Prazo de 7 dias</option>
+                <option value="prazo10">Prazo de 10 dias</option>
+            </select>
+        </section>
+
+        <section id="ticket-resultado" style="display: none;">
+            <h3>Ticket Gerado!</h3>
+            <p>Cliente: <strong id="out-nome"></strong></p>
+            <p>Data de Abertura: <time id="out-data"></time></p>
+            <p>Prazo de Resposta: <mark id="out-prazo"></mark></p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
